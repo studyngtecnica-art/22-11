@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños, Mi Princesa</title>
+    <!-- Carga de Tailwind CSS para un diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Configuración de la fuente inspirada en la película */
+        :root {
+            --color-bayou: #065f46; /* Verde oscuro (Bayou Green) */
+            --color-firefly: #facc15; /* Amarillo (Firefly Yellow) */
+            --color-accent: #7c3aed; /* Púrpura (Mardi Gras Accent) */
+        }
+        .font-tangerine {
+            font-family: 'Tangerine', cursive;
+        }
+        .font-inter {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Estilo del contenedor principal para el efecto de fondo */
+        .bayou-bg {
+            background-color: var(--color-bayou);
+            /* Usamos un degradado para simular el pantano si la imagen de fondo falla */
+            background-image: linear-gradient(to top, #065f46, #047857); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Clase para el efecto sutil de luciérnagas/partículas */
+        .firefly-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+
+        /* Animación para el botón */
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Estilo base para los cuadros de la galería (DEFAULT: escritorio) */
+        .gallery-frame {
+            height: 300px; /* Altura estándar para pantallas grandes */
+            position: relative;
+            overflow: hidden;
+            border: 8px solid var(--color-firefly); /* Marco de foto */
+            border-radius: 12px; /* Aplicar el borde redondeado aquí también */
+        }
+
+        /* ---------------------------------------------------- */
+        /* MEDIA QUERY: Optimización para Tablets y Móviles */
+        /* ---------------------------------------------------- */
+        
+        /* Ajustar la altura de los cuadros para que no sean tan grandes en pantallas pequeñas */
+        @media (max-width: 768px) {
+            .gallery-frame {
+                height: 220px; 
+                border-width: 5px; /* Marco más delgado en móvil */
+            }
+
+            /* Ajustar el tamaño de la fuente principal en la pantalla de inicio */
+            #splash-screen .font-tangerine {
+                font-size: 4rem; /* 64px, más pequeño que el md:text-9xl (128px) */
+            }
+            #splash-screen h1 {
+                 font-size: 1.25rem; /* 20px */
+            }
+        }
+
+        /* Clase para la imagen, cubre el contenedor sin deformarse */
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* ¡Asegura que la foto cubra el cuadro! */
+            transition: opacity 1s ease-in-out; /* Transición suave entre fotos */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 overflow-x-hidden font-inter">
+
+    <!-- 
+        Audio de Fondo 
+        Reemplaza 'URL_DE_TU_CANCION_AQUI.mp3' con tu propia URL de música.
+        La reproducción se inicia al hacer clic en el botón.
+    -->
+    <audio id="bg-music" loop>
+        <source src="Ma Belle Evangeline (from The Princess and the Frog) -  Bb Trumpet Sheet Music.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <!-- PANTALLA DE INICIO (SPLASH SCREEN) -->
+    <div id="splash-screen" class="bayou-bg fixed inset-0 z-50 transition-opacity duration-1000 ease-in-out">
+        <div class="firefly-overlay"></div>
+        
+        <div class="relative z-20 text-center p-8 bg-white/10 backdrop-blur-sm rounded-3xl shadow-2xl m-4 border border-firefly/50 max-w-lg w-full">
+            <div class="text-firefly text-7xl md:text-9xl font-tangerine mb-4">
+                Un Sueño en Nueva Orleans
+            </div>
+            <h1 class="text-white text-xl md:text-3xl font-inter font-semibold mb-8 tracking-wider">
+                Para mi Princesa en su Día Especial
+            </h1>
+            
+            <div class="text-firefly text-5xl mb-10 transform hover:scale-110 transition duration-300">
+                🐸👑
+            </div>
+
+            <button id="open-gift-btn" 
+                    class="bg-firefly text-gray-900 hover:bg-firefly/80 active:scale-95 transition duration-200 
+                           font-bold py-3 px-8 rounded-full shadow-lg shadow-firefly/50 
+                           text-lg tracking-wider uppercase animate-pulse-slow">
+                ¡ABRIR EL REGALO MÁGICO!
+            </button>
+            <p class="text-xs text-white/70 mt-4 italic">(Haz clic para entrar y escuchar la canción)</p>
+        </div>
+    </div>
+
+    <!-- PANTALLA DEL REGALO PRINCIPAL (MAIN GIFT SCREEN) -->
+    <div id="gift-screen" class="bayou-bg hidden opacity-0 min-h-screen pt-12 pb-8">
+        <div class="firefly-overlay"></div>
+        
+        <div class="relative z-20 text-center p-4 md:p-8 bg-gray-900/80 rounded-3xl shadow-2xl m-4 max-w-6xl w-full border-4 border-firefly">
+            <h2 class="text-firefly font-tangerine text-6xl md:text-8xl mb-4">
+                Feliz Cumpleaños, Mi Jazmin
+            </h2>
+            <p class="text-white text-lg md:text-xl font-inter font-light mb-8">
+                Un pequeño viaje a tus recuerdos.
+            </p>
+
+            <!-- 
+                SECCIÓN DE GALERÍA DE FOTOS 
+                Usa un grid de 3 columnas en escritorio y 1 columna en móvil 
+            -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 p-4">
+                
+                <!-- Cuadro de Foto 1 -->
+                <div class="gallery-frame rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-500">
+                    <img id="gallery-img-1" class="gallery-image rounded-xl" 
+                         src="https://placehold.co/800x600/facc15/065f46?text=Cargando+Foto+1" alt="Foto de Cumpleaños 1">
+                </div>
+
+                <!-- Cuadro de Foto 2 (más alto o central para destacar) -->
+                <div class="gallery-frame rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-500">
+                    <img id="gallery-img-2" class="gallery-image rounded-xl" 
+                         src="https://placehold.co/600x800/7c3aed/ffffff?text=Cargando+Foto+2" alt="Foto de Cumpleaños 2">
+                </div>
+                
+                <!-- Cuadro de Foto 3 -->
+                <div class="gallery-frame rounded-xl shadow-2xl transform hover:scale-[1.02] transition duration-500">
+                    <img id="gallery-img-3" class="gallery-image rounded-xl" 
+                         src="https://placehold.co/800x600/10b981/ffffff?text=Cargando+Foto+3" alt="Foto de Cumpleaños 3">
+                </div>
+            </div>
+
+            <!-- MENSAJE PERSONAL -->
+            <div class="text-left bg-white/90 p-6 rounded-xl shadow-inner text-gray-800 border-l-4 border-accent">
+                <p class="mb-4 text-lg font-semibold">
+                    Mi Jazmin
+                </p>
+                <p class="mb-4">
+                    Asi como Tiana se esforzo por sus sueños,yo se que vos te esforzas por los tuyos,y que tambien los vas a cumplir,porque sos una chica muy capaz e inteligente,por esas dos cosas es que te admiro muchisimo,siendo tan joven pero posta que te veo y se nota que estas destinada para un buen futuro,espero que te guste este regalito,se lo mucho que te da miedo crecer y que preferis volver a ser solo una pequeña nena,pero quiero que sepas que tenes personas que te aman y que van a estar para vos en todo
+                </p>
+                <p class="text-right font-bold text-accent">
+                    Con todo mi amor,
+                    <br>Tu Sapo 🐸
+                </p>
+            </div>
+            
+            <div class="flex justify-center space-x-6 mt-8 text-4xl">
+                <span class="transform hover:rotate-6 transition duration-300" title="Ray, la luciérnaga">✨</span>
+                <span class="transform hover:scale-125 transition duration-300" title="Nueva Orleans">🎺</span>
+                <span class="transform hover:rotate-12 transition duration-300" title="Beso mágico">💖</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const openGiftBtn = document.getElementById('open-gift-btn');
+            const splashScreen = document.getElementById('splash-screen');
+            const giftScreen = document.getElementById('gift-screen');
+            const bgMusic = document.getElementById('bg-music');
+            
+            // Estado global para el intervalo
+            let slideshowInterval = null;
+            
+            // =========================================================
+            //  🚨 ¡MUY IMPORTANTE! REEMPLAZA ESTAS URLs CON TUS FOTOS
+            //  Asegúrate de tener al menos 3 fotos diferentes en este array.
+            // =========================================================
+            const images = [
+                // FOTOS DE EJEMPLO. POR FAVOR, CAMBIA ESTAS 6 LÍNEAS.
+                'foto 14.jpeg', // URL de tu primera foto
+                'foto 13.jpeg', // URL de tu segunda foto
+                'foto 12.jpeg', // URL de tu tercera foto
+                'foto 4.jpeg', // etc.
+                'foto 5.jpeg', 
+                'foto 6.jpeg', 
+                'foto 7.jpeg', // URL de tu primera foto
+                'foto 8.jpeg', // URL de tu segunda foto
+                'foto 9.jpeg', // URL de tu tercera foto
+                'foto 10.jpeg', // etc.
+                'foto 11.jpeg', 
+
+            ];
+            
+            // Elementos de imagen de la galería
+            const imgElements = [
+                document.getElementById('gallery-img-1'),
+                document.getElementById('gallery-img-2'),
+                document.getElementById('gallery-img-3')
+            ];
+
+            /**
+             * Algoritmo Fisher-Yates (Knuth) para mezclar un array.
+             * Esto asegura que las fotos aparezcan una sola vez y en orden aleatorio.
+             * @param {Array<string>} array - El array de URLs a mezclar.
+             */
+            const shuffleArray = (array) => {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            };
+            
+            // Nuevo estado para el carrusel de una sola pasada
+            let currentIndex = 0; // Puntero al inicio del siguiente grupo de 3
+
+            /**
+             * Cambia la imagen en un elemento específico con una transición.
+             * @param {HTMLElement} imgEl - El elemento de la imagen.
+             * @param {string} newImageUrl - La nueva URL de la imagen.
+             */
+            const changeImage = (imgEl, newImageUrl) => {
+                // 1. Desvanecer la imagen actual (durante 1 segundo)
+                imgEl.style.opacity = '0';
+                
+                setTimeout(() => {
+                    // 2. Cambiar la fuente (src)
+                    imgEl.src = newImageUrl;
+                    
+                    // 3. Volver a mostrar la nueva imagen (aparece suavemente)
+                    imgEl.style.opacity = '1';
+                }, 1000); // 1000ms es la duración de la transición CSS
+            };
+
+            /**
+             * Ciclo principal que cambia las imágenes.
+             */
+            const startSlideshow = () => {
+                const intervalDuration = 4000; // Cambiar cada 4 segundos
+                
+                // 0. Verificar que haya al menos 3 imágenes.
+                if (images.length < 3) {
+                     console.error("¡ERROR! Necesitas al menos 3 imágenes para la galería de no repetición.");
+                     return;
+                }
+                
+                // 1. Mezclar las fotos una sola vez al inicio para un orden aleatorio.
+                shuffleArray(images);
+                currentIndex = 0;
+
+                const runSlide = () => {
+                    // Verificar si quedan suficientes fotos (3 para cada cuadro).
+                    if (currentIndex + 3 > images.length) {
+                        clearInterval(slideshowInterval);
+                        console.log("Diapositivas terminadas. Todas las fotos se mostraron una vez.");
+                        
+                        // Opcional: Podrías hacer que los cuadros se queden con las últimas 3 fotos
+                        // o mostrar un mensaje final aquí.
+                        return; 
+                    }
+
+                    // 2. Seleccionar las 3 siguientes URLs del array mezclado
+                    // Esto garantiza que son 3 fotos que no se han visto.
+                    const urlsToShow = [
+                        images[currentIndex],
+                        images[currentIndex + 1],
+                        images[currentIndex + 2]
+                    ];
+                    
+                    // 3. Aplicar las nuevas imágenes a los cuadros
+                    for (let i = 0; i < imgElements.length; i++) {
+                        changeImage(imgElements[i], urlsToShow[i]);
+                    }
+
+                    // 4. Mover el índice para el siguiente ciclo de 3 fotos
+                    currentIndex += 3; 
+                };
+                
+                // Ejecutar inmediatamente para mostrar el primer set
+                runSlide(); 
+
+                // Configurar la repetición para los sets siguientes
+                slideshowInterval = setInterval(runSlide, intervalDuration);
+            };
+
+
+            // =========================================================
+            //  Lógica de Transición y Audio
+            // =========================================================
+            
+            openGiftBtn.addEventListener('click', () => {
+                
+                // 1. Intentar iniciar la música
+                bgMusic.play().catch(error => {
+                    console.error("No se pudo reproducir el audio. Asegúrate de reemplazar el PLACEHOLDER.", error);
+                });
+                
+                // 2. Limpiar cualquier intervalo anterior y iniciar el carrusel de fotos
+                if (slideshowInterval) clearInterval(slideshowInterval);
+                startSlideshow();
+
+                // 3. Transición de la pantalla
+                // Ocultar la pantalla de inicio con una animación de desvanecimiento
+                splashScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    splashScreen.classList.add('hidden');
+                    
+                    // Mostrar la pantalla del regalo con una animación de aparición
+                    giftScreen.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        giftScreen.style.opacity = '1';
+                    }, 50);
+
+                }, 1000); // Duración de la transición (1 segundo)
+            });
+            
+            // Log para recordar al usuario que debe cambiar los placeholders
+            if (images[0].includes('example') || bgMusic.querySelector('source').src.includes('URL_DE_TU_CANCION_AQUI')) {
+                 console.warn("¡ATENCIÓN! Debes reemplazar los PLACEHOLDERS: 1) Las URLs de las fotos en el array 'images'. 2) La URL de la canción de fondo.");
+            }
+        });
+    </script>
+
+</body>
+</html>
